@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tier list</title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Hot Girls from Rio Verde</h1>
+        <form action="/add" method="POST">
+        <input type="text" name="item" placeholder="Nome do item" required>
+        <select name="tier">
+            {% for tier in tiers.keys() %}
+            <option value="{{ tier }}">{{ tier }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Adicionar</button>
+    </form>
+
+    <div class="tier-container">
+        {% for tier, items in tiers.items() %}
+        <div class="tier">
+            <h2>{{ tier }}</h2>
+            <ul>
+                {% for item in items %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
